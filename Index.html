@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPNU MAJA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5f4;color:#222}
+header{background:#087443;color:white;padding:25px 20px}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #ddd}
+input,button{width:100%;padding:13px;margin:8px 0;border-radius:7px;font-size:15px}
+input{border:1px solid #ccc}
+button{background:#087443;color:white;border:0;font-weight:bold}
+h2{color:#087443}
+footer{text-align:center;padding:20px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>SIPNU MAJA</h1>
+<p>Sistem Informasi Pelajar Nahdlatul Ulama Majalengka</p>
+</header>
+<main>
+<div class="card">
+<h2>Selamat Datang</h2>
+<p>Portal Database Kader dan Alumni IPNU Kabupaten Majalengka.</p>
+</div>
+
+<div class="card">
+<h2>Login Pengurus</h2>
+<p>Silakan masuk menggunakan akun resmi organisasi.</p>
+<input type="email" id="email" placeholder="Alamat Email">
+<input type="password" id="password" placeholder="Kata Sandi">
+<button onclick="login()">MASUK</button>
+<p id="pesan"></p>
+</div>
+
+<div class="card" id="dashboard" style="display:none">
+<h2>Dashboard SIPNU MAJA</h2>
+<p id="akun"></p>
+<button onclick="logout()">KELUAR</button>
+</div>
+</main>
+<footer>
+PC IPNU Kabupaten Majalengka<br>
+SIPNU MAJA © 2026
+</footer>
+
+<script>
+const SUPABASE_URL = "https://ufdkmfnkvfvoqmgwczzt.supabase.co";
+const SUPABASE_KEY = "TEMPELKAN_ANON_PUBLIC_KEY_DI_SINI";
+
+const db = window.supabase.createClient(
+SUPABASE_URL, SUPABASE_KEY
+);
+
+async function login(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const pesan=document.getElementById("pesan");
+
+pesan.innerText="Memeriksa akun...";
+
+const {data,error}=await db.auth.signInWithPassword({
+email,password
+});
+
+if(error){
+pesan.innerText="Login gagal: "+error.message;
+return;
+}
+
+document.getElementById("dashboard").style.display="block";
+document.getElementById("akun").innerText="Login sebagai "+data.user.email;
+pesan.innerText="Berhasil masuk!";
+}
+
+async function logout(){
+await db.auth.signOut();
+document.getElementById("dashboard").style.display="none";
+document.getElementById("pesan").innerText="Anda sudah keluar.";
+}
+</script>
+</body>
+</html>
